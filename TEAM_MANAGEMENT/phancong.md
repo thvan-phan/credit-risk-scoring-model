@@ -1,6 +1,6 @@
 # PHÂN CÔNG CÔNG VIỆC CỦA 4 THÀNH VIÊN
 
-## Thành viên A - Thùy Vân
+## Thành viên A - Diệu Hiền
 
 **Nhiệm vụ chuyên môn:**
 * Tiếp nhận và quản lý dataset Give Me Some Credit.
@@ -29,7 +29,7 @@
 
 ---
 
-## Thành viên B - Diệu Hiền 
+## Thành viên B - Thùy Vân
 
 **Nhiệm vụ chuyên môn:**
 * Nhận `processed_data.csv` từ A.

@@ -8,7 +8,7 @@
 * **Link Google Colab (Code chung):** `https://colab.research.google.com/drive/1O3q3zYYXsLWxWmQjA1OHnDYSSKcYHQOs?authuser=1#scrollTo=uXtBl9Ou5QKs`
 
 * **Link Google Drive (Data & Tài liệu):** `https://drive.google.com/drive/u/1/folders/1ogz0_lNdd3Qtd8z0pcjHj4VnR7rxUXp_`
-* **Link Google Sheet (Metric Tracker):** `https://docs.google.com/spreadsheets/d/1iWoGvJXMPfA37IvPdg8vJPgbW5ztoaqY/edit?usp=share_link&ouid=116082134662871598909&rtpof=true&sd=true`
+* **Link Google Sheet (Metric Tracker):** `[Dán link Sheet của bạn vào đây]`
 
 ---
 
@@ -63,8 +63,8 @@ Dùng chung 1 notebook hoàn chỉnh hoặc chia thành các phần nhưng phả
 Báo cáo Word được thực hiện theo **quy trình nối tiếp**, nhưng cả 4 thành viên đều phải đóng góp nội dung:
 **A → B → C → D**
 
-* **Giai đoạn 1 – A (Thùy Vân):** Tạo khung Word. Thiết lập format chung. Viết phần Giới thiệu + Dữ liệu + Lớp phân tích 1.
-* **Giai đoạn 2 – B (Diệu Hiền):** Nhận kết quả từ A. Thực hiện modeling. Viết phần Lớp phân tích 3 và đưa metric vào Word.
+* **Giai đoạn 1 – A (Diệu Hiền):** Tạo khung Word. Thiết lập format chung. Viết phần Giới thiệu + Dữ liệu + Lớp phân tích 1.
+* **Giai đoạn 2 – B (Thùy Vân):** Nhận kết quả từ A. Thực hiện modeling. Viết phần Lớp phân tích 3 và đưa metric vào Word.
 * **Giai đoạn 3 – C (Đức Phương):** Nhận model từ B. Thực hiện Explainability + Dashboard. Viết Lớp phân tích 4.
 * **Giai đoạn 4 – D (Kim Lợi):** Thực hiện Lớp phân tích 2. Nhận toàn bộ nội dung A + B + C. Tổng hợp, chỉnh sửa và thiết kế **Word Final + Slide Final**.
 * **Giai đoạn 5 – Cả nhóm:** Đọc và kiểm tra chéo toàn bộ báo cáo. Không tự ý thay đổi số liệu người khác. Kiểm tra thống nhất Notebook – Visualization – Dashboard – Word – Slide.
@@ -72,8 +72,8 @@ Báo cáo Word được thực hiện theo **quy trình nối tiếp**, nhưng c
 ### Nguyên tắc thuyết trình
 Không có một Presenter chính.
 Mỗi thành viên **trực tiếp trình bày phần mình phụ trách**, cụ thể:
-* **A (Thùy Vân):** Giới thiệu + Dữ liệu + EDA.
-* **B (Diệu Hiền):** Modeling + Evaluation.
+* **A (Diệu Hiền):** Giới thiệu + Dữ liệu + EDA.
+* **B (Thùy Vân):** Modeling + Evaluation.
 * **C (Đức Phương):** Explainability + Dashboard.
 * **D (Kim Lợi):** Visualization + Kết luận/Chỉ định + tổng hợp.
 Tất cả thành viên phải nắm được toàn bộ đề tài để có thể trả lời câu hỏi chung của giảng viên.
