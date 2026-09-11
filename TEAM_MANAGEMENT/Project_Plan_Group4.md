@@ -5,8 +5,7 @@
 **Quy mô nhóm:** 4 thành viên
 
 **📌 Các Link Quan Trọng Của Nhóm:**
-* **Link Google Colab (Code chung):** `https://colab.research.google.com/drive/1O3q3zYYXsLWxWmQjA1OHnDYSSKcYHQOs?authuser=1#scrollTo=uXtBl9Ou5QKs`
-
+* **Link GitHub Repository (Code chung):** `https://github.com/twi-van/credit-risk-scoring-model`
 * **Link Google Drive (Data & Tài liệu):** `https://drive.google.com/drive/u/1/folders/1ogz0_lNdd3Qtd8z0pcjHj4VnR7rxUXp_`
 * **Link Google Sheet (Metric Tracker):** `[Dán link Sheet của bạn vào đây]`
 
@@ -33,9 +32,9 @@ Credit_Scoring_GiveMeSomeCredit/
 │   ├── raw/ (Bỏ trống hoặc chỉ chứa .gitkeep, data gốc tải về đây nhưng bị ignore)
 │   └── processed/ (Dữ liệu sạch, dung lượng nhỏ có thể push)
 ├── CODE_NOTEBOOK/
-│   ├── 01_Cleaning_EDA_A.ipynb
-│   ├── 02_Modeling_B.ipynb
-│   └── 03_Explainability_C.ipynb
+│   ├── 01_Cleaning_EDA_A.ipynb (Phụ trách: Diệu Hiền)
+│   ├── 02_Modeling_B.ipynb (Phụ trách: Thùy Vân)
+│   └── 03_Explainability_C.ipynb (Phụ trách: Đức Phương)
 ├── TEAM_MANAGEMENT/
 │   ├── Project_Plan_Group4.md
 │   └── phancong.md
@@ -43,12 +42,11 @@ Credit_Scoring_GiveMeSomeCredit/
 └── README.md
 ```
 
-## 3. Cấu trúc chuẩn cho Google Colab Notebook
-Dùng chung 1 notebook hoàn chỉnh hoặc chia thành các phần nhưng phải ghép lại cuối cùng theo đúng luồng sau:
-1. **Import thư viện & Thiết lập:** Cài đặt seed để tái lập kết quả.
-2. **Tổng quan Dữ liệu (Data Overview):** Load data, `.head()`, `.info()`, `.describe()`.
-3. **Tiền xử lý dữ liệu (Data Cleaning & Preprocessing):** Xử lý null, outlier, duplicate.
-4. **Phân tích khám phá (EDA):** Tối thiểu 6 loại biểu đồ (Phân phối, Tương quan, Boxplot...). Mỗi biểu đồ phải có comment giải thích, title, trục, legend và 1-2 câu nhận xét.
+## 3. Quy trình làm việc nhóm qua GitHub 
+1. **LUÔN PULL TRƯỚC KHI LÀM:** Mở Terminal gõ `git pull origin main` để tải code mới nhất của người khác về máy mình.
+2. **CHỈ CODE TRONG FILE CỦA MÌNH:** Thùy Vân chỉ được sửa file `02_Modeling_B.ipynb`, tuyệt đối không sửa file `01_` của Hiền để tránh xung đột Git. Nếu cần Data sạch từ Hiền, hãy dùng lệnh `pd.read_csv('../DATA/processed/processed_data.csv')`.
+3. **PUSH SAU KHI LÀM XONG:** Gõ lệnh `git add .`, sau đó `git commit -m "update code"`, và cuối cùng `git push origin main`.
+4. **THÔNG BÁO CHO NHÓM:** Nhắn vào Zalo "Tớ push code rồi nha, mọi người pull về đi".
 5. **Chuẩn bị mô hình hóa:** Chia Train/Test split & giải thích lý do (vd: 80/20, stratify do mất cân bằng lớp).
 6. **Mô hình hóa (Modeling):** Baseline (Logistic Regression) vs Advanced (XGBoost/Random Forest).
 7. **Đánh giá (Evaluation):** Confusion Matrix, ROC-AUC, F1-Score.

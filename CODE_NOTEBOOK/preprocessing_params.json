@@ -1,0 +1,31 @@
+{
+    "age_median": 52.0,
+    "past_due_medians": {
+        "NumberOfTime30-59DaysPastDueNotWorse": 0.0,
+        "NumberOfTime60-89DaysPastDueNotWorse": 0.0,
+        "NumberOfTimes90DaysLate": 0.0
+    },
+    "dependents_median": 0.0,
+    "age_bins_edges": [
+        0,
+        30,
+        40,
+        50,
+        60,
+        70,
+        120
+    ],
+    "monthly_income_median_by_age_bin": {
+        "0": 2779.5,
+        "1": 4928.0,
+        "2": 6041.0,
+        "3": 6307.0,
+        "4": 5833.0,
+        "5": 4500.0
+    },
+    "overall_income_median": 5400.0,
+    "quantile_caps": {
+        "RevolvingUtilizationOfUnsecuredLines": 1.0929557681400022,
+        "DebtRatio": 4979.040000000037
+    }
+}
