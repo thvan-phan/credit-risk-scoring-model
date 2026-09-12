@@ -1,0 +1,6 @@
+,Actual_Default,Actual_Default,Actual_Default,Predicted_Probability,Predicted_Probability,Predicted_Probability
+,count,sum,mean,mean,min,max
+Risk_Level,,,,,,
+Low Risk,17542,192,0.0109,0.143,0.0155,0.2999
+Medium Risk,7508,439,0.0585,0.4436,0.3,0.6
+High Risk,4950,1374,0.2776,0.7801,0.6,0.9886
