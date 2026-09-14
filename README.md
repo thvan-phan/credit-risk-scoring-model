@@ -2,11 +2,7 @@
 
 Dự án Xây dựng mô hình chấm điểm tín dụng (Credit Scoring) nhằm hỗ trợ quyết định duyệt hồ sơ vay mới. Đây là bài báo cáo giữa kỳ môn Data Visualization, sử dụng dataset "Give Me Some Credit" trên Kaggle.
 
-## Đội ngũ thực hiện (Nhóm 4)
-* **Thành viên A:** Thùy Vân (Trưởng nhóm / Data Engineer)
-* **Thành viên B:** Diệu Hiền (Machine Learning Engineer)
-* **Thành viên C:** Đức Phương (Explainability & Dashboard)
-* **Thành viên D:** Kim Lợi (Visualization Lead)
+
 
 ## Mục tiêu dự án
 1. Tiền xử lý dữ liệu chuẩn chỉnh từ tập data gốc có chứa nhiều nhiễu.
