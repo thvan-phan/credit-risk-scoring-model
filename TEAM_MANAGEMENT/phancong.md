@@ -67,7 +67,7 @@
 
 ---
 
-## Thành viên C -0 Đức Phương
+## Thành viên C - Đức Phương
 
 **Nhiệm vụ chuyên môn:**
 * Nhận model tốt nhất từ B.
