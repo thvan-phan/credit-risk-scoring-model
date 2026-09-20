@@ -22,7 +22,9 @@ def load_data():
 
 @st.cache_resource
 def load_model():
-    model = joblib.load('xgb_model.joblib')
+    import pickle
+    with open('xgb_model.pkl', 'rb') as f:
+        model = pickle.load(f)
     with open('preprocessing_params.json', 'r', encoding='utf-8') as f:
         params = json.load(f)
     with open('model_features.json', 'r', encoding='utf-8') as f:
