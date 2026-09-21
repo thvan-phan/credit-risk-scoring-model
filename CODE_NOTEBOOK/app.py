@@ -1,3 +1,12 @@
+"""
+=============================================================================
+CREDIT RISK SCORING - INTERACTIVE DASHBOARD (STREAMLIT)
+=============================================================================
+Cách chạy:
+    pip install streamlit plotly pandas numpy scikit-learn xgboost joblib
+    streamlit run app.py
+"""
+import os
 import json
 import joblib
 import numpy as np
@@ -12,6 +21,10 @@ st.set_page_config(page_title="Credit Risk Scoring Dashboard", layout="wide", pa
 
 RISK_COLORS = {'Low Risk': '#2ecc71', 'Medium Risk': '#f39c12', 'High Risk': '#e74c3c'}
 
+
+# -----------------------------------------------------------------------
+# LOAD DỮ LIỆU & MODEL
+# -----------------------------------------------------------------------
 @st.cache_data
 def load_data():
     dashboard_data = pd.read_csv('dashboard_data.csv', index_col=0)
@@ -22,18 +35,17 @@ def load_data():
 
 @st.cache_resource
 def load_model():
-    import pickle
-    with open('xgb_model.pkl', 'rb') as f:
-        model = pickle.load(f)
+    model = joblib.load('xgb_model.pkl')
+    scaler = joblib.load('scaler.pkl')
     with open('preprocessing_params.json', 'r', encoding='utf-8') as f:
         params = json.load(f)
     with open('model_features.json', 'r', encoding='utf-8') as f:
         model_features = json.load(f)
-    return model, params, model_features
+    return model, scaler, params, model_features
 
 
 test_results_df, metrics_summary, importance_df = load_data()
-xgb_model, prep_params, model_features = load_model()
+xgb_model, scaler, prep_params, model_features = load_model()
 
 st.title("CREDIT RISK SCORING - DASHBOARD")
 st.caption("Dashboard tương tác xây dựng bằng Streamlit + Plotly | Model: XGBoost")
@@ -110,6 +122,31 @@ with tabs[0]:
         use_container_width=True,
     )
 
+    # ---------------------------------------------------------------
+    # 3 BIỂU ĐỒ CHUYÊN SÂU BỔ SUNG (vẽ sẵn bằng Matplotlib/Seaborn,
+    # lưu thành PNG trong thư mục Charts/ bởi 2 script phân tích riêng)
+    # ---------------------------------------------------------------
+    st.markdown("---")
+    st.subheader("Biểu Đồ Chuyên Sâu Bổ Sung")
+
+    CHARTS_DIR = "Charts"
+    extra_charts = [
+        (os.path.join(CHARTS_DIR, "Chart1_Donut_Target.png"),
+         "Cơ cấu biến mục tiêu (SeriousDlqin2yrs)"),
+        (os.path.join(CHARTS_DIR, "D2_DebtRatio_Chart.png"),
+         "Gánh nặng nợ (DebtRatio) theo nhóm tuổi & nợ xấu"),
+        (os.path.join(CHARTS_DIR, "D3_PastDue_Chart.png"),
+         "Thang bậc rủi ro leo thang theo thời gian quá hạn"),
+    ]
+
+    cols_extra = st.columns(3)
+    for col_extra, (img_path, caption) in zip(cols_extra, extra_charts):
+        with col_extra:
+            if os.path.exists(img_path):
+                st.image(img_path, caption=caption, use_container_width=True)
+            else:
+                st.warning(f"Chưa tìm thấy file:\n`{img_path}`")
+
 # =========================================================================
 # TAB 2: FEATURE IMPORTANCE
 # =========================================================================
@@ -182,6 +219,9 @@ with tabs[5]:
     fig6 = make_subplots(rows=1, cols=3, subplot_titles=('Trễ 30-59 ngày', 'Trễ 60-89 ngày', 'Trễ 90+ ngày'))
     for idx, col in enumerate(past_due_cols, 1):
         default_rates = test_results_df.groupby(col)['Actual_Default'].mean()
+
+        # Sinh màu theo thang màu (đủ màu cho bao nhiêu cột cũng được, không bị lặp/đen)
+        # Tỷ lệ vỡ nợ càng cao -> màu càng đậm/đỏ, càng thấp -> càng xanh
         rate_min, rate_max = default_rates.min(), default_rates.max()
         span = (rate_max - rate_min) or 1.0
         normalized = ((default_rates - rate_min) / span).tolist()
@@ -201,10 +241,10 @@ with tabs[5]:
     st.plotly_chart(fig6, use_container_width=True)
 
 # =========================================================================
-# TAB 7: DỰ ĐOÁN TƯƠNG TÁC CHO KHÁCH HÀNG MỚI
+# TAB 7 (MỚI): DỰ ĐOÁN TƯƠNG TÁC CHO KHÁCH HÀNG MỚI
 # =========================================================================
 with tabs[6]:
-    st.subheader("Dự Đoán Rủi Ro Cho Khách Hàng Mới")
+    st.subheader("🔮 Dự Đoán Rủi Ro Cho Khách Hàng Mới")
     st.write("Nhập thông tin khách hàng bên dưới, mô hình XGBoost sẽ dự đoán xác suất vỡ nợ trong 2 năm tới.")
 
     with st.form("prediction_form"):
@@ -239,6 +279,8 @@ with tabs[6]:
             'NumberOfDependents': dependents,
         }
 
+        # --- Áp dụng ĐÚNG logic tiền xử lý đã dùng lúc huấn luyện ---
+        # (dựa trên preprocessing_params.json - Phần 1 của notebook)
         row = dict(raw_input)
 
         row['age_is_invalid'] = 1 if row['age'] <= 0 else 0
